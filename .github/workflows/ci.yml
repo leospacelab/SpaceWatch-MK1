@@ -1,0 +1,63 @@
+name: CI Verification (SpaceWatch & SpaceLink)
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  firmware-build:
+    name: Build SpaceWatch Firmware (ESP32-S3)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install Arduino CLI
+        uses: arduino/setup-arduino-cli@v2
+
+      - name: Install ESP32 Core 2.0.14 and external libraries
+        run: |
+          arduino-cli config init --overwrite
+          arduino-cli config set board_manager.additional_urls https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32@2.0.14
+          arduino-cli lib install "RTClib@2.1.4" "Adafruit BusIO@1.17.4"
+
+      - name: Compile SpaceWatch.ino
+        run: |
+          arduino-cli compile \
+            --fqbn "esp32:esp32:esp32s3:CDCOnBoot=cdc,FlashSize=16M,PSRAM=opi,FlashMode=qio" \
+            --build-property "upload.maximum_size=2621440" \
+            --libraries "./firmware/lib" \
+            "./firmware/SpaceWatch"
+
+  companion-app-check:
+    name: Analyze & Test Build SpaceLink (Flutter)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Flutter 3.19.3
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.19.3"
+          channel: stable
+
+      - name: Flutter pub get & analyze
+        working-directory: companion_app
+        run: |
+          flutter pub get
+          flutter analyze --no-fatal-infos
+
+      - name: Build Debug APK verification
+        working-directory: companion_app
+        run: flutter build apk --debug

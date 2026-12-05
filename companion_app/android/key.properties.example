@@ -1,0 +1,8 @@
+# Copia questo file in "android/key.properties" (escluso da Git!) per firmare la release APK.
+# Genera il keystore con:
+# keytool -genkey -v -keystore release-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias spacelink
+storePassword=YOUR_STORE_PASSWORD
+keyPassword=YOUR_KEY_PASSWORD
+keyAlias=spacelink
+storeFile=../../release-keystore.jks
+

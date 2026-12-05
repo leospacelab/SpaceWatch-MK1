@@ -1,0 +1,72 @@
+# === Sistema Operativo & Editor ===
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*~
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# === Log & Temporanei ===
+*.log
+*.tmp
+*.bak
+logcat*.txt
+
+# === Segreti, Credenziali & Firma Android ===
+*.jks
+*.keystore
+key.properties
+*.pem
+*.key
+*.p12
+*.env
+.env.*
+secrets.json
+secrets.*.json
+google-services.json
+**/local.properties
+
+# === Output Release (caricati manualmente su GitHub Releases) ===
+release_assets/
+*.apk
+*.aab
+*.exe
+*.zip
+
+# === ESP32 / Arduino / PlatformIO ===
+.pio/
+**/.pio/
+**/build_sketch/
+firmware_backup/
+*.bin
+*.elf
+*.map
+
+# === Flutter / Dart / Android ===
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/.pub-cache/
+**/.pub/
+**/build/
+**/ephemeral/
+**/Generated.xcconfig
+**/flutter_export_environment.sh
+**/generated_config.cmake
+**/generated_plugins.cmake
+**/GeneratedPluginRegistrant.*
+**/generated_plugin_registrant.*
+**/.gradle/
+**/.gradle_home/
+**/doc/api/
+**/app.*.symbols
+**/app.*.map.json
+companion_app/android/app/debug/
+companion_app/android/app/profile/
+companion_app/android/app/release/
+

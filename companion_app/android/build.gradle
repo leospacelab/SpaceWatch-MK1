@@ -1,0 +1,29 @@
+try {
+    def peClass = Class.forName("java.lang.ProcessEnvironment")
+    def field = peClass.getDeclaredField("theCaseInsensitiveEnvironment")
+    field.setAccessible(true)
+    def envMap = field.get(null)
+    if (envMap != null) {
+        envMap.remove("ANDROID_PREFS_ROOT")
+    }
+} catch (ignored) {
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.buildDir = '../build'
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+}
+subprojects {
+    project.evaluationDependsOn(':app')
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}
